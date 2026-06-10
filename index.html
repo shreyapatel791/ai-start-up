@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STARTUP - Turn Ideas Into Investor-Ready Businesses</title>
+    <!-- CSS Dependencies -->
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for Interactive Data Visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Background Futuristic Glow Blobs -->
+    <div class="bg-glow-container">
+        <div class="bg-glow-blob blob-1"></div>
+        <div class="bg-glow-blob blob-2"></div>
+        <div class="bg-glow-blob blob-3"></div>
+    </div>
+
+    <!-- LANDING PAGE VIEW -->
+    <div id="landingView" class="landing-view">
+        <nav class="landing-nav glass-panel">
+            <a href="#" class="logo-container">
+                <div class="user-avatar" style="width:36px; height:36px; border-radius:8px;"><i class="fa-solid fa-rocket text-white"></i></div>
+                <span class="logo-text">**STARTUP**</span>
+            </a>
+            <div class="nav-links">
+                <a class="nav-link" onclick="scrollToSection('features')">Features</a>
+                <a class="nav-link" onclick="scrollToSection('pricing')">Pricing</a>
+                <a class="nav-link" onclick="scrollToSection('faq')">FAQ</a>
+                <button class="btn-accent" onclick="openOnboarding()"><i class="fa-solid fa-wand-magic-sparkles"></i> Launch App</button>
+            </div>
+        </nav>
+
+        <header class="hero-section">
+            <div class="hero-badge badge-premium">
+                <i class="fa-solid fa-sparkles"></i> Next-Gen AI Venture Builder
+            </div>
+            <h1 class="hero-title">Turn Ideas Into<br><span class="gradient-text">Investor-Ready Businesses</span></h1>
+            <p class="hero-subtitle">Generates comprehensive reports, custom pitch decks, dynamic financials, and business model canvases. Co-founded by raw computational intelligence.</p>
+            <div class="hero-ctas">
+                <button class="btn-primary" onclick="openOnboarding()"><i class="fa-solid fa-bolt"></i> Generate Startup</button>
+                <button class="btn-secondary" onclick="scrollToSection('features')"><i class="fa-solid fa-list-check"></i> Explore Features</button>
+                <button class="btn-accent" onclick="toggleChat(true)"><i class="fa-solid fa-comments"></i> AI Co-Founder</button>
+            </div>
+        </header>
+
+        <!-- Dynamic Live Statistics -->
+        <section class="stats-section">
+            <div class="stat-card glass-card">
+                <div class="stat-val gradient-text" id="stat-generated">14,289+</div>
+                <div class="stat-lbl">Startups Generated</div>
+            </div>
+            <div class="stat-card glass-card">
+                <div class="stat-val gradient-text" id="stat-funding">₹450Cr+</div>
+                <div class="stat-lbl">Capital Facilitated</div>
+            </div>
+            <div class="stat-card glass-card">
+                <div class="stat-val gradient-text" id="stat-speed">30 Sec</div>
+                <div class="stat-lbl">Average Build Time</div>
+            </div>
+            <div class="stat-card glass-card">
+                <div class="stat-val gradient-text" id="stat-score">98.2%</div>
+                <div class="stat-lbl">Investor Match Rate</div>
+            </div>
+        </section>
+
+        <!-- Features Grid -->
+        <section id="features" class="features-section">
+            <div class="section-header">
+                <div class="badge-premium" style="margin-bottom:12px;"><i class="fa-solid fa-cube"></i> Core Features</div>
+                <h2 class="section-title">The Complete Venture Studio</h2>
+                <p class="section-subtitle">Everything you need to conceptualize, design, plan, and analyze your business vectors.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card glass-card">
+                    <div class="feature-icon-wrapper"><i class="fa-solid fa-gears"></i></div>
+                    <h3>AI Startup Generator</h3>
+                    <p>Creates names, market sizes (TAM/SAM/SOM), financial models, SWOT diagrams, and legal roadmaps tailored to regional policies.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon-wrapper"><i class="fa-solid fa-user-tie"></i></div>
+                    <h3>AI Co-Founder Chat</h3>
+                    <p>Floating chatbot **STARTUP AI** uses deep context memory to advise on scaling plans, create pitch copy, and model variable pricing.</p>
+                </div>
+                <div class="feature-card glass-card">
+                    <div class="feature-icon-wrapper"><i class="fa-solid fa-chart-line-up"></i></div>
+                    <h3>Live Financial Sandbox</h3>
+                    <p>Interactive valuation models, burn rate analytics, and capital runway calculators running real mathematical scripts.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="testimonials-section" style="border-top: 1px solid var(--border-color); padding-top: 100px;">
+            <div class="section-header">
+                <div class="badge-premium" style="margin-bottom:12px;"><i class="fa-solid fa-wallet"></i> Billing Options</div>
+                <h2 class="section-title">Incubator Membership Plans</h2>
+                <p class="section-subtitle">Choose the speed at which you build. Toggle annual billing to unlock discount multipliers.</p>
+            </div>
+            
+            <div class="pricing-toggle-container">
+                <span>Monthly Billing</span>
+                <div class="pricing-toggle" id="billingToggle" onclick="toggleBilling()">
+                    <div class="pricing-toggle-knob"></div>
+                </div>
+                <span>Annual Billing <strong style="color:var(--accent-cyan);">(Save 20%)</strong></span>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card glass-card">
+                    <div class="pricing-header">
+                        <h3>Free</h3>
+                        <p>Ideation & Concept Testing</p>
+                        <div class="pricing-price">₹0<span>/month</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-circle-check text-emerald-500"></i> 5 startup generations/month</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Basic AI chat</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Basic reports</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Save 3 projects</li>
+                        <li class="disabled"><i class="fa-solid fa-circle-xmark"></i> Competitor Analysis</li>
+                        <li class="disabled"><i class="fa-solid fa-circle-xmark"></i> Export Canvas / Financials</li>
+                    </ul>
+                    <button class="btn-secondary" style="width:100%;" onclick="openOnboarding()">Get Started</button>
+                </div>
+
+                <div class="pricing-card glass-card featured">
+                    <div class="pricing-card-badge">Popular</div>
+                    <div class="pricing-header">
+                        <h3>Pro</h3>
+                        <p>Scaling Builders & Solo Founders</p>
+                        <div class="pricing-price" id="proPrice">₹999<span>/month</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-circle-check"></i> Unlimited startup generation</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Unlimited AI chat</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Full investor reports</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Competitor analysis matrix</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Revenue forecasts</li>
+                        <li><i class="fa-solid fa-circle-check"></i> PDF & Canvas export</li>
+                    </ul>
+                    <button class="btn-primary" style="width:100%;" onclick="simulateCheckout('Pro')">Upgrade to Pro</button>
+                </div>
+
+                <div class="pricing-card glass-card">
+                    <div class="pricing-header">
+                        <h3>Premium</h3>
+                        <p>Agencies & Venture Studios</p>
+                        <div class="pricing-price" id="premiumPrice">₹2,999<span>/month</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-circle-check"></i> AI Co-Founder Mode</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Advanced financial planning</li>
+                        <li><i class="fa-solid fa-circle-check"></i> VC readiness analysis</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Legal compliance logs</li>
+                        <li><i class="fa-solid fa-circle-check"></i> Custom branding</li>
+                        <li><i class="fa-solid fa-circle-check"></i> API access key</li>
+                    </ul>
+                    <button class="btn-accent" style="width:100%;" onclick="simulateCheckout('Premium')">Get Premium</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials-section" style="border-top:1px solid var(--border-color); padding-top:100px;">
+            <div class="section-header">
+                <div class="badge-premium" style="margin-bottom:12px;"><i class="fa-solid fa-quote-left"></i> Testimonials</div>
+                <h2 class="section-title">Backed by Results</h2>
+                <p class="section-subtitle">Read how startup founders converted dynamic generated insights into real venture funding.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card glass-card">
+                    <p class="testimonial-quote">"The financial modeling and automatic TAM calculations saved us weeks of research. We raised a ₹2.5Cr seed round within 3 months of export launching."</p>
+                    <div class="testimonial-profile">
+                        <div class="testimonial-avatar">A</div>
+                        <div class="testimonial-info">
+                            <h4>Amit Sen</h4>
+                            <span>Founder, Agritech Link</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card glass-card">
+                    <p class="testimonial-quote">"Having the STARTUP AI chatbot guide me on international compliance details while exporting D2C to US markets was a lifesaver. Absolutely premium UI."</p>
+                    <div class="testimonial-profile">
+                        <div class="testimonial-avatar">K</div>
+                        <div class="testimonial-info">
+                            <h4>Katherine Miller</h4>
+                            <span>Founder, Bloom Cosmetics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq-section">
+            <div class="section-header">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>How accurate are the generated market sizes and TAM values?</span>
+                        <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We map local economic registers, trade indicators, and venture data libraries using specific algorithm criteria to give highly accurate, geography-focused estimates.
+                    </div>
+                </div>
+                <div class="faq-item" onclick="toggleFaq(this)">
+                    <div class="faq-question">
+                        <span>Can I export generated reports to Pitch Decks or spreadsheets?</span>
+                        <i class="fa-solid fa-chevron-down faq-toggle-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, Pro and Premium memberships support direct PDF canvas exports, DOCX format generation, and Excel financials sheets download.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="glass-panel">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h2>**STARTUP**</h2>
+                    <p>The premium venture generation engine driven by raw predictive models.</p>
+                </div>
+                <div class="footer-links-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a onclick="scrollToSection('features')">Features</a></li>
+                        <li><a onclick="scrollToSection('pricing')">Pricing</a></li>
+                        <li><a onclick="openOnboarding()">App Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">GST Invoicing</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 **STARTUP** Venture Studio Inc. All rights reserved.</span>
+                <div class="footer-socials">
+                    <a href="#" class="footer-social-link"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="footer-social-link"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" class="footer-social-link"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ONBOARDING WIZARD OVERLAY -->
+    <div id="onboardingModal" class="modal-overlay">
+        <div class="modal-container glass-panel">
+            <div class="modal-header">
+                <div class="badge-premium"><i class="fa-solid fa-user-astronaut"></i> AI Co-Founder Setup</div>
+                <button class="modal-close" onclick="closeOnboarding()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="progress-bar-wrapper">
+                <div id="progressFill" class="progress-bar-fill"></div>
+            </div>
+            <div class="modal-body">
+                <form id="onboardingForm" onsubmit="event.preventDefault();">
+                    <!-- Step 1: Country & Industry -->
+                    <div class="step-container active" data-step="1">
+                        <h3 class="step-title">Geography & Target Domain</h3>
+                        <p class="step-desc">Specify where you incorporate and the primary sector of operations.</p>
+                        <div class="form-group">
+                            <label class="form-label">Incorporation Country</label>
+                            <input type="text" id="obCountry" class="form-input" placeholder="e.g. India" value="India">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Industry / Sector</label>
+                            <select id="obIndustry" class="form-input form-select">
+                                <option value="Consumer Tech (E-commerce / Social Commerce)">Consumer Tech (E-commerce / Social Commerce)</option>
+                                <option value="B2B SaaS / Enterprise Software">B2B SaaS / Enterprise Software</option>
+                                <option value="FinTech / InsurTech">FinTech / InsurTech</option>
+                                <option value="HealthTech & Medical Systems">HealthTech & Medical Systems</option>
+                                <option value="EdTech / Creator Economy Tools">EdTech / Creator Economy Tools</option>
+                                <option value="DeepTech & AgriTech Sustainability">DeepTech & AgriTech Sustainability</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Problem & Audience -->
+                    <div class="step-container" data-step="2">
+                        <h3 class="step-title">The Problem & Target Market</h3>
+                        <p class="step-desc">Help us define what pain point you are targeting and who feels it most.</p>
+                        <div class="form-group">
+                            <label class="form-label">Problem to Solve</label>
+                            <textarea id="obProblem" class="form-input" style="height:80px;" placeholder="e.g. Localization barriers in cross-border commerce voiceovers and accents."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Target Audience / Customer Segment</label>
+                            <input type="text" id="obAudience" class="form-input" placeholder="e.g. Medium export D2C brands, TikTok creators">
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Budget & Business Model -->
+                    <div class="step-container" data-step="3">
+                        <h3 class="step-title">Financial Vector & Model</h3>
+                        <p class="step-desc">Establish your starting cash thresholds and monetization flow.</p>
+                        <div class="form-group">
+                            <label class="form-label">Starting Budget (₹ INR)</label>
+                            <input type="number" id="obBudget" class="form-input" placeholder="e.g. 1500000" value="1500000">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Business Model</label>
+                            <select id="obBizModel" class="form-input form-select">
+                                <option value="B2B SaaS Subscription (Recurring)">B2B SaaS Subscription (Recurring)</option>
+                                <option value="Transactional Fee (Take-Rate Marketplace)">Transactional Fee (Take-Rate Marketplace)</option>
+                                <option value="Direct-To-Consumer (D2C Commerce)">Direct-To-Consumer (D2C Commerce)</option>
+                                <option value="Freemium SaaS Platform">Freemium SaaS Platform</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Tech, Team & timeline -->
+                    <div class="step-container" data-step="4">
+                        <h3 class="step-title">Execution & Tech Profiles</h3>
+                        <p class="step-desc">Define resource availability, developer skills, and timeline horizons.</p>
+                        <div class="form-group">
+                            <label class="form-label">Core Tech Focus</label>
+                            <select id="obTechType" class="form-input form-select">
+                                <option value="AI-Enabled (AI optimizes existing traditional pipelines)">AI-Enabled (AI optimizes existing traditional pipelines)</option>
+                                <option value="Core AI-First (AI is the core proprietary value)">Core AI-First (AI is the core proprietary value)</option>
+                                <option value="Non-AI Platform (SaaS / Web App / Hardware)">Non-AI Platform (SaaS / Web App / Hardware)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Founding Team Size</label>
+                            <input type="number" id="obTeamSize" class="form-input" value="3">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Existing Skills</label>
+                            <input type="text" id="obSkills" class="form-input" placeholder="e.g. JavaScript, Product Design, Marketing">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Target Launch Timeline</label>
+                            <select id="obTimeline" class="form-input form-select">
+                                <option value="3 Months">3 Months (Aggressive MVP)</option>
+                                <option value="6 Months">6 Months (Standard Validation)</option>
+                                <option value="12 Months">12 Months (Deep Tech/R&D)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Capital, Goals & Risk -->
+                    <div class="step-container" data-step="5">
+                        <h3 class="step-title">Venture Goals & Risk Scale</h3>
+                        <p class="step-desc">Establish long-term target exits and risk metrics.</p>
+                        <div class="form-group">
+                            <label class="form-label">Funding Strategy Preference</label>
+                            <select id="obFunding" class="form-input form-select">
+                                <option value="Bootstrap initially, raise after traction">Bootstrap initially, raise after traction</option>
+                                <option value="VC Venture-Backed from Day 1">VC Venture-Backed from Day 1</option>
+                                <option value="Pure Bootstrapped & Self-Sustained">Pure Bootstrapped & Self-Sustained</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Risk Appetite</label>
+                            <select id="obRisk" class="form-input form-select">
+                                <option value="Moderate (Calculated growth & safe targets)">Moderate (Calculated growth & safe targets)</option>
+                                <option value="High Risk (Fast scale, winner-take-all dynamics)">High Risk (Fast scale, winner-take-all dynamics)</option>
+                                <option value="Low Risk (Sustained margins, organic building)">Low Risk (Sustained margins, organic building)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Long-Term Venture Goal</label>
+                            <input type="text" id="obExit" class="form-input" placeholder="e.g. Strategic Acquisition by major e-commerce enabler" value="Acquisition within 5 years">
+                        </div>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="button" class="btn-skip" onclick="skipAllOnboarding()">Skip & Auto-Generate</button>
+                        <div style="display:flex; gap:12px;">
+                            <button type="button" id="btnPrevStep" class="btn-secondary" style="display:none;" onclick="prevStep()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                            <button type="button" id="btnNextStep" class="btn-primary" onclick="nextStep()">Next <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- SMART DASHBOARD LAYOUT VIEW -->
+    <div id="dashboardView" class="dashboard-view">
+        
+        <!-- Left Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <a href="#" class="sidebar-logo">
+                    <div class="user-avatar" style="width:30px; height:30px; border-radius:6px;"><i class="fa-solid fa-rocket"></i></div>
+                    <span class="logo-text" style="font-size:1.1rem;">**STARTUP**</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-menu">
+                <div class="sidebar-menu-title">Main Dashboard</div>
+                <div class="sidebar-item active" onclick="switchTab('overview')"><i class="fa-solid fa-gauge"></i> Executive Summary</div>
+                <div class="sidebar-item" onclick="switchTab('market')"><i class="fa-solid fa-chart-pie"></i> Market Analysis</div>
+                <div class="sidebar-item" onclick="switchTab('business-model')"><i class="fa-solid fa-network-wired"></i> Canvas & Strategy</div>
+                <div class="sidebar-item" onclick="switchTab('financials')"><i class="fa-solid fa-coins"></i> Financial Forecasts</div>
+                
+                <div class="sidebar-menu-title">Venture Sandbox</div>
+                <div class="sidebar-item" onclick="switchTab('calculators')"><i class="fa-solid fa-calculator"></i> Calculators & Tools</div>
+                <div class="sidebar-item" onclick="switchTab('pitchdeck')"><i class="fa-solid fa-file-powerpoint"></i> Pitch Deck Creator</div>
+                <div class="sidebar-item" onclick="switchTab('crm')"><i class="fa-solid fa-address-book"></i> Investor CRM</div>
+                
+                <div class="sidebar-menu-title">Account</div>
+                <div class="sidebar-item" onclick="switchTab('subscription')"><i class="fa-solid fa-credit-card"></i> Subscriptions</div>
+                <div class="sidebar-item" id="sidebarAdminLink" onclick="switchTab('admin')"><i class="fa-solid fa-user-gear"></i> Admin Panel</div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-widget">
+                    <div class="user-avatar">AI</div>
+                    <div class="user-info">
+                        <span class="user-name">Guest Founder</span>
+                        <span class="user-role">Free Plan</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <main class="dashboard-main">
+            <!-- Topbar Panel -->
+            <div class="dashboard-topbar glass-panel">
+                <div class="topbar-left">
+                    <div class="topbar-search-trigger" onclick="openSearchModal()">
+                        <span><i class="fa-solid fa-magnifying-glass"></i> Search vectors...</span>
+                        <span class="kbd-shortcut">Ctrl+K</span>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button class="topbar-btn" title="Export PDF" onclick="exportReport('PDF')"><i class="fa-solid fa-file-pdf"></i></button>
+                    <button class="topbar-btn" title="Export Excel" onclick="exportReport('Excel')"><i class="fa-solid fa-file-excel"></i></button>
+                    <button class="topbar-btn" title="Save Project" onclick="saveCurrentProject()"><i class="fa-solid fa-bookmark"></i></button>
+                    <button class="btn-primary" style="padding: 8px 16px; font-size:0.85rem;" onclick="openOnboarding()"><i class="fa-solid fa-rotate-left"></i> New Idea</button>
+                </div>
+            </div>
+
+            <!-- Scrollable Panels Wrapper -->
+            <div class="dashboard-content-panel">
+
+                <!-- 1. TAB: EXECUTIVE SUMMARY -->
+                <div id="tab-overview" class="dashboard-tab-content active">
+                    <div class="card-title-bar">
+                        <div>
+                            <h2 id="summaryName">Venture Core Dashboard</h2>
+                            <p id="summaryTagline" style="color:var(--text-secondary); margin-top:4px;">Define key attributes and project foundations.</p>
+                        </div>
+                        <button class="info-btn" onclick="showTip('executive-summary')"><i class="fa-solid fa-circle-info"></i></button>
+                    </div>
+
+                    <div class="overview-grid">
+                        <div class="overview-stat-card glass-card">
+                            <div class="overview-stat-header">
+                                <span>VC Readiness Score</span>
+                                <i class="fa-solid fa-chart-bar"></i>
+                            </div>
+                            <div class="overview-stat-val gradient-text" id="scoreVC">85%</div>
+                            <div class="overview-stat-change change-up"><i class="fa-solid fa-arrow-trend-up"></i> Strong Feasibility</div>
+                        </div>
+                        <div class="overview-stat-card glass-card">
+                            <div class="overview-stat-header">
+                                <span>Bootstrap Capital Needed</span>
+                                <i class="fa-solid fa-indian-rupee-sign"></i>
+                            </div>
+                            <div class="overview-stat-val" id="summaryCapital">₹15L</div>
+                            <div class="overview-stat-change"><i class="fa-solid fa-circle-check"></i> Standard Launch Buffer</div>
+                        </div>
+                        <div class="overview-stat-card glass-card">
+                            <div class="overview-stat-header">
+                                <span>Scalability Multiplier</span>
+                                <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                            <div class="overview-stat-val gradient-text" id="scoreScalability">92/100</div>
+                            <div class="overview-stat-change change-up"><i class="fa-solid fa-network-wired"></i> High Margin Vector</div>
+                        </div>
+                        <div class="overview-stat-card glass-card">
+                            <div class="overview-stat-header">
+                                <span>AI Confidence Rating</span>
+                                <i class="fa-solid fa-microchip-ai"></i>
+                            </div>
+                            <div class="overview-stat-val" id="scoreAI">90%</div>
+                            <div class="overview-stat-change change-up"><i class="fa-solid fa-brain"></i> Low Churn Factor</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid-2col">
+                        <div class="glass-card" style="padding:28px;">
+                            <h3>Executive Summary</h3>
+                            <p id="txtExecSummary" style="margin-top:16px;">Launch onboarding to generate localized overview analysis for your business venture.</p>
+                            
+                            <h3 style="margin-top:32px;">Problem Statement</h3>
+                            <p id="txtProblem" style="margin-top:16px; color:var(--text-secondary);">Describe user problems and friction vectors.</p>
+                            
+                            <h3 style="margin-top:32px;">Proposed Solution</h3>
+                            <p id="txtSolution" style="margin-top:16px; color:var(--text-secondary);">Describe the AI-enabled platform mechanisms.</p>
+                        </div>
+
+                        <div class="glass-card" style="padding:28px;">
+                            <h3>SWOT Analysis Matrix</h3>
+                            <div class="swot-panel-grid" style="margin-top:20px;">
+                                <div class="swot-box swot-s">
+                                    <div class="swot-box-title"><i class="fa-solid fa-shield-halved"></i> Strengths</div>
+                                    <ul class="swot-box-list" id="swotS">
+                                        <li>High margin B2B SaaS architecture</li>
+                                        <li>Optimized offshore developer base</li>
+                                    </ul>
+                                </div>
+                                <div class="swot-box swot-w">
+                                    <div class="swot-box-title"><i class="fa-solid fa-triangle-exclamation"></i> Weaknesses</div>
+                                    <ul class="swot-box-list" id="swotW">
+                                        <li>Dependency on foundational AI models</li>
+                                        <li>Initial high client CAC cycles</li>
+                                    </ul>
+                                </div>
+                                <div class="swot-box swot-o">
+                                    <div class="swot-box-title"><i class="fa-solid fa-arrow-trend-up"></i> Opportunities</div>
+                                    <ul class="swot-box-list" id="swotO">
+                                        <li>Global Shopify ecosystems integration</li>
+                                        <li>Adoption of interactive video ads</li>
+                                    </ul>
+                                </div>
+                                <div class="swot-box swot-t">
+                                    <div class="swot-box-title"><i class="fa-solid fa-skull-crossbones"></i> Threats</div>
+                                    <ul class="swot-box-list" id="swotT">
+                                        <li>Fluctuations in LLM token pricing</li>
+                                        <li>Competitor feature releases</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. TAB: MARKET ANALYSIS -->
+                <div id="tab-market" class="dashboard-tab-content">
+                    <div class="card-title-bar">
+                        <div>
+                            <h2>Market Vectors & Competitors</h2>
+                            <p style="color:var(--text-secondary); margin-top:4px;">Verify TAM models, customer profiles, and competitive environments.</p>
+                        </div>
+                        <button class="info-btn" onclick="showTip('market-analysis')"><i class="fa-solid fa-circle-info"></i></button>
+                    </div>
+
+                    <div class="dashboard-grid-2col">
+                        <div class="glass-card" style="padding:28px;">
+                            <h3>Target Audience & Customer Persona</h3>
+                            <div style="margin-top:20px;">
+                                <h4 id="personaName" style="color:var(--accent-cyan); font-family:var(--font-mono); font-size:1.1rem;">Export-First Ethan</h4>
+                                <p id="personaProfile" style="margin-top:8px; font-size:0.9rem; font-style:italic;">"Founder of premium regional decor brand. Wants to capture foreign high-AOV currencies."</p>
+                                <ul style="margin-top:16px; font-size:0.85rem; display:flex; flex-direction:column; gap:8px;">
+                                    <li><strong>Pain Points:</strong> <span id="personaPains">High CAC translation costs, dropoff on checkout pricing currency mismatch.</span></li>
+                                    <li><strong>Core Values:</strong> <span id="personaValues">Immediate Shopify plugin deployment, clear margin structures.</span></li>
+                                </ul>
+                            </div>
+
+                            <h3 style="margin-top:32px;">TAM / SAM / SOM Estimations</h3>
+                            <div class="chart-wrapper" style="margin-top:20px;">
+                                <canvas id="marketSizeChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="glass-card" style="padding:28px;">
+                            <h3>Competitors Grid Matrix</h3>
+                            <div class="chart-wrapper" style="margin-top:20px; height:240px;">
+                                <canvas id="competitorMatrixChart"></canvas>
+                            </div>
+                            
+                            <h3 style="margin-top:32px;">Porter's Five Forces</h3>
+                            <div style="margin-top:16px; font-size:0.85rem; display:flex; flex-direction:column; gap:12px;">
+                                <div>
+                                    <strong>Threat of Entrants:</strong> <span id="porterEntrants">Moderate - App Store plugins are fast to clone, but transactional loyalty hooks are sticky.</span>
+                                </div>
+                                <div>
+                                    <strong>Supplier Power:</strong> <span id="porterSuppliers">High - Dependency on key LLM providers. Building orchestration nodes mitigates block risks.</span>
+                                </div>
+                                <div>
+                                    <strong>Buyer Bargaining:</strong> <span id="porterBuyers">Moderate - Custom dashboard ROI graphs must show constant conversion boosts.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. TAB: BUSINESS CANVAS -->
+                <div id="tab-business-model" class="dashboard-tab-content">
+                    <div class="card-title-bar">
+                        <div>
+                            <h2>Business Canvas & Strategy Canvas</h2>
+                            <p style="color:var(--text-secondary); margin-top:4px;">Interactive canvas editor mapping partnerships, resources, and revenue channels.</p>
+                        </div>
+                    </div>
+
+                    <div class="canvas-grid" style="margin-bottom:32px;">
+                        <div class="canvas-cell glass-card cell-kp">
+                            <h4>Key Partners</h4>
+                            <ul id="canvasKP">
+                                <li>Shopify & WooCommerce APIs</li>
+                                <li>Global-e / Tax Compliance APIs</li>
+                                <li>Creator Management Agencies</li>
+                            </ul>
+                        </div>
+                        <div class="canvas-cell glass-card cell-ka">
+                            <h4>Key Activities</h4>
+                            <ul id="canvasKA">
+                                <li>Voice Synthesis optimization</li>
+                                <li>Shopify App security</li>
+                            </ul>
+                        </div>
+                        <div class="canvas-cell glass-card cell-kr">
+                            <h4>Key Resources</h4>
+                            <ul id="canvasKR">
+                                <li>GPU translation pipelines</li>
+                                <li>Open-source dubbing libraries</li>
+                            </ul>
+                        </div>
+                        <div class="canvas-cell glass-card cell-vp">
+                            <h4>Value Proposition</h4>
+                            <ul id="canvasVP">
+                                <li>Dynamic visual conversion widgets</li>
+                                <li>Automatic accent translation</li>
+                                <li>Transparent localization cost caps</li>
+                            </ul>
+                        </div>
+                        <div class="canvas-cell glass-card cell-cr">
+                            <h4>Customer Relationships</h4>
+                            <ul id="canvasCR">
+                                <li>PLG self-serve onboarding</li>
+                                <li>Priority email developer support</li>
+                            </ul>
+                        </div>
+                        <div class="canvas-cell glass-card cell-ch">
+                            <h4>Channels</h4>
+                            <ul id="canvasCH">
+                                <li>Shopify App Store search SEO</li>
+                                <li>Creator-led watermark referrers</li>
+                            </ul>
+                        </div>
+                        <div class="canvas-cell glass-card cell-cs">
+                            <h4>Customer Segments</h4>
+                            <ul id="canvasCS">
+                                <li>Mid-Market D2C Brands</li>
+                                <li>Independent merch creators</li>
+                            </ul>
+                        </div>
+                        <div class="canvas-cell glass-card cell-cst">
+                            <h4>Cost Structure</h4>
+                            <ul id="canvasCST">
+                                <li>Host GPU node bills (Wav2Lip backend)</li>
+                                <li>Voice synthesis translation tokens</li>
+                                <li>Development salaries & marketing</li>
+                            </ul>
+                        </div>
+                        <div class="canvas-cell glass-card cell-rs">
+                            <h4>Revenue Streams</h4>
+                            <ul id="canvasRS">
+                                <li>Pro/Premium monthly SaaS fees</li>
+                                <li>0.75% take-rate checkout commission</li>
+                                <li>Additional Voice Translation API tokens</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. TAB: FINANCIAL FORECASTS -->
+                <div id="tab-financials" class="dashboard-tab-content">
+                    <div class="card-title-bar">
+                        <div>
+                            <h2>Financial Architecture & Projections</h2>
+                            <p style="color:var(--text-secondary); margin-top:4px;">Dynamic projections modeled in INR ₹ based on budget metrics.</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid-2col">
+                        <div class="glass-card" style="padding:28px;">
+                            <h3>Five-Year Net Revenue Graph</h3>
+                            <div class="chart-wrapper" style="margin-top:20px;">
+                                <canvas id="revenueChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="glass-card" style="padding:28px;">
+                            <h3>Seed Stage Operational Costs</h3>
+                            <div class="chart-wrapper" style="margin-top:20px;">
+                                <canvas id="costPieChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. TAB: CALCULATORS & SANDBOX -->
+                <div id="tab-calculators" class="dashboard-tab-content">
+                    <div class="calculator-header-bar">
+                        <div>
+                            <h2>Venture Sandbox Calculators</h2>
+                            <p style="color:var(--text-secondary); margin-top:4px;">Run real-time calculations to verify runway bounds and valuation limits.</p>
+                        </div>
+                    </div>
+
+                    <div class="calculator-card-grid">
+                        <!-- Burn Rate & Runway Calculator -->
+                        <div class="glass-card" style="padding:28px;">
+                            <h3 style="margin-bottom:20px;"><i class="fa-solid fa-fire text-pink-500"></i> Burn Rate & Runway</h3>
+                            <form class="calculator-form" onsubmit="event.preventDefault(); calculateRunway();">
+                                <div class="form-group">
+                                    <label class="form-label">Total Capital / Cash Reserves (₹ INR)</label>
+                                    <input type="number" id="calcReserves" class="form-input" value="1500000">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Monthly Gross Spend (₹ INR)</label>
+                                    <input type="number" id="calcMonthlySpend" class="form-input" value="180000">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Monthly Revenue (₹ INR)</label>
+                                    <input type="number" id="calcMonthlyRev" class="form-input" value="45000">
+                                </div>
+                                <button type="button" class="btn-primary" onclick="calculateRunway()">Calculate Runway</button>
+                            </form>
+                            
+                            <div class="calc-result-panel" style="margin-top:24px;">
+                                <span class="calc-result-title">Expected Runway</span>
+                                <div class="calc-result-value gradient-text" id="resRunway">11.1 Months</div>
+                                <p style="font-size:0.8rem; color:var(--text-muted);">Net monthly burn rate: ₹135,000</p>
+                            </div>
+                        </div>
+
+                        <!-- valuation & ROI calculator -->
+                        <div class="glass-card" style="padding:28px;">
+                            <h3 style="margin-bottom:20px;"><i class="fa-solid fa-chart-line text-cyan-500"></i> Valuation & ROI Sandbox</h3>
+                            <form class="calculator-form" onsubmit="event.preventDefault(); calculateValuation();">
+                                <div class="form-group">
+                                    <label class="form-label">Year 1 Net Profit (₹ INR)</label>
+                                    <input type="number" id="calcProfit" class="form-input" value="820000">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Venture Multiple (Industry Standard)</label>
+                                    <input type="number" id="calcMultiple" class="form-input" value="8" step="0.5">
+                                </div>
+                                <button type="button" class="btn-accent" onclick="calculateValuation()">Calculate Valuation</button>
+                            </form>
+
+                            <div class="calc-result-panel" style="margin-top:24px;">
+                                <span class="calc-result-title">Post-Revenue Valuation</span>
+                                <div class="calc-result-value" id="resValuation">₹65.6 Lakhs</div>
+                                <p style="font-size:0.8rem; color:var(--text-muted);">Calculated using earnings-multiple vectors</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Brand Name Generator Tool -->
+                    <div class="glass-card" style="padding:28px; margin-top:32px;">
+                        <h3><i class="fa-solid fa-lightbulb text-amber-500"></i> AI Brand Name & Domain Generator</h3>
+                        <p style="color:var(--text-secondary); margin-size: 8px; font-size:0.9rem;">Input keywords matching your idea to fetch immediate dynamic suggestions.</p>
+                        
+                        <div class="tool-grid" style="margin-top:20px;">
+                            <div class="calculator-form">
+                                <div class="form-group">
+                                    <label class="form-label">Venture Focus Keyword</label>
+                                    <input type="text" id="txtKeyword" class="form-input" placeholder="e.g. Export, Localization, Dub">
+                                </div>
+                                <button type="button" class="btn-primary" onclick="generateBrandNames()">Fetch AI Suggestions</button>
+                            </div>
+                            <div class="brand-results-container" id="brandSuggestionsList">
+                                <div class="brand-suggestion-card">
+                                    <div>
+                                        <strong>GlocalCart AI</strong>
+                                        <div style="font-size:0.75rem; color:var(--text-muted);">glocalcart.ai ($12.99/yr)</div>
+                                    </div>
+                                    <div class="brand-actions">
+                                        <button class="btn-accent" style="padding:4px 8px; font-size:0.75rem;" onclick="copyText('GlocalCart AI')">Copy</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. TAB: PITCH DECK -->
+                <div id="tab-pitchdeck" class="dashboard-tab-content">
+                    <div class="card-title-bar">
+                        <div>
+                            <h2>Pitch Deck Creator</h2>
+                            <p style="color:var(--text-secondary); margin-top:4px;">Dynamic pitch deck structures rendered from generated startup vectors.</p>
+                        </div>
+                    </div>
+
+                    <div class="pitch-deck-container">
+                        <div class="slide-badge" id="deckSlideBadge">SLIDE 1 of 5</div>
+                        <div class="slide-content-area" id="deckSlideContent">
+                            <h2 style="font-size:2.4rem;" class="gradient-text">GlocalVibe AI</h2>
+                            <p style="margin-top:12px; font-size:1.1rem; color:var(--text-secondary);">Turn video product reviews into localized multi-currency shoppable checkouts.</p>
+                        </div>
+
+                        <div class="slide-nav-controls">
+                            <button class="btn-secondary" style="padding:6px 12px; font-size:0.8rem;" onclick="prevSlide()"><i class="fa-solid fa-arrow-left"></i> Prev</button>
+                            <span class="slide-counter" id="deckSlideCounter">1 / 5</span>
+                            <button class="btn-primary" style="padding:6px 12px; font-size:0.8rem;" onclick="nextSlide()">Next <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. TAB: CRM -->
+                <div id="tab-crm" class="dashboard-tab-content">
+                    <div class="card-title-bar">
+                        <div>
+                            <h2>Investor CRM Pipeline</h2>
+                            <p style="color:var(--text-secondary); margin-top:4px;">Track outreach metrics, status stages, and venture compliance lists.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card" style="padding:24px; overflow-x:auto;">
+                        <table class="crm-table">
+                            <thead>
+                                <tr>
+                                    <th>Investor Name</th>
+                                    <th>Firm / Profile</th>
+                                    <th>Target Investment Range</th>
+                                    <th>Outreach Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Sanjay Mehta</strong></td>
+                                    <td>100X.VC (Micro-VC)</td>
+                                    <td>₹1.5Cr - ₹2.5Cr</td>
+                                    <td><span class="status-badge status-committed">Committed</span></td>
+                                    <td><button class="btn-secondary" style="padding:6px 12px; font-size:0.75rem;" onclick="toggleChatWithPrompt('Ask STARTUP AI about followups with Sanjay Mehta')">Consult AI</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Anjali Roy</strong></td>
+                                    <td>Bluestone Capital (Angel Group)</td>
+                                    <td>₹50L - ₹1.2Cr</td>
+                                    <td><span class="status-badge status-warm">Warm Meeting</span></td>
+                                    <td><button class="btn-secondary" style="padding:6px 12px; font-size:0.75rem;" onclick="toggleChatWithPrompt('Write a warmup follow-up email to Anjali Roy')">Email Draft</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Venture Partners India</strong></td>
+                                    <td>Institutional Fund (Series A)</td>
+                                    <td>₹8Cr - ₹12Cr</td>
+                                    <td><span class="status-badge status-contacted">Contacted</span></td>
+                                    <td><button class="btn-secondary" style="padding:6px 12px; font-size:0.75rem;" onclick="toggleChatWithPrompt('Explain pitch requirements for Venture Partners')">Pitch Info</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 8. TAB: SUBSCRIPTION -->
+                <div id="tab-subscription" class="dashboard-tab-content">
+                    <div class="card-title-bar">
+                        <div>
+                            <h2>Incubator Subscription Membership</h2>
+                            <p style="color:var(--text-secondary); margin-top:4px;">Manage checkout invoice parameters and GST data.</p>
+                        </div>
+                    </div>
+
+                    <div class="pricing-grid">
+                        <div class="pricing-card glass-card">
+                            <div class="pricing-header">
+                                <h3>Active Subscription</h3>
+                                <p>Free Trial tier</p>
+                                <div class="pricing-price" style="font-size:2rem;">₹0<span>/month</span></div>
+                            </div>
+                            <div class="form-group" style="margin-top:20px;">
+                                <label class="form-label">GST Invoicing Number (Optional)</label>
+                                <input type="text" id="obGST" class="form-input" placeholder="e.g. 27AAACR1234A1Z1">
+                            </div>
+                            <button class="btn-accent" style="width:100%; margin-top:20px;" onclick="saveGST()">Save Invoice Info</button>
+                        </div>
+
+                        <div class="pricing-card glass-card featured">
+                            <div class="pricing-header">
+                                <h3>Upgrade to Pro Membership</h3>
+                                <p>Unlocks PDF export, valuations calculators, and infinite AI generation</p>
+                                <div class="pricing-price" style="font-size:2rem;">₹999<span>/month</span></div>
+                            </div>
+                            <ul class="pricing-features">
+                                <li><i class="fa-solid fa-circle-check"></i> Unlimited report generations</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Complete PDF custom designs downloads</li>
+                                <li><i class="fa-solid fa-circle-check"></i> 100% money back validation guarantee</li>
+                            </ul>
+                            <button class="btn-primary" style="width:100%;" onclick="simulateCheckout('Pro')">Secure Upgrade checkout</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. TAB: ADMIN PANEL -->
+                <div id="tab-admin" class="dashboard-tab-content">
+                    <div class="card-title-bar">
+                        <div>
+                            <h2>Admin Control Dashboard</h2>
+                            <p style="color:var(--text-secondary); margin-top:4px;">Monitor computational usage metrics, feature flags toggles, and payment gateways.</p>
+                        </div>
+                    </div>
+
+                    <div class="admin-card-row">
+                        <div class="overview-stat-card glass-card">
+                            <div style="font-size:0.75rem; color:var(--text-muted);">Active App Users</div>
+                            <div class="overview-stat-val">2,489</div>
+                        </div>
+                        <div class="overview-stat-card glass-card">
+                            <div style="font-size:0.75rem; color:var(--text-muted);">Daily AI API Spend</div>
+                            <div class="overview-stat-val gradient-text">$182.40</div>
+                        </div>
+                        <div class="overview-stat-card glass-card">
+                            <div style="font-size:0.75rem; color:var(--text-muted);">Active Subscriptions</div>
+                            <div class="overview-stat-val">340</div>
+                        </div>
+                    </div>
+
+                    <div class="admin-grid-2col">
+                        <div class="glass-card" style="padding:24px;">
+                            <h3>System Feature Flags</h3>
+                            <div style="margin-top:20px; display:flex; flex-direction:column; gap:16px;">
+                                <div style="display:flex; justify-content:between; align-items:center;">
+                                    <div>
+                                        <strong>Enable Voice Dubbing Engine</strong>
+                                        <div style="font-size:0.75rem; color:var(--text-muted);">Runs text synthesis for accents</div>
+                                    </div>
+                                    <label class="switch-control">
+                                        <input type="checkbox" checked>
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                </div>
+                                <div style="display:flex; justify-content:between; align-items:center;">
+                                    <div>
+                                        <strong>Show Venture Valuation Calculator</strong>
+                                        <div style="font-size:0.75rem; color:var(--text-muted);">Renders multiple factors in sandbox</div>
+                                    </div>
+                                    <label class="switch-control">
+                                        <input type="checkbox" checked>
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card" style="padding:24px;">
+                            <h3>Recent Event Logs</h3>
+                            <div style="margin-top:20px; font-family:var(--font-body); font-size:0.75rem; display:flex; flex-direction:column; gap:8px;" id="adminLogs">
+                                <div>[04:22:15] User upgraded subscription to Pro tier (GST verified).</div>
+                                <div>[04:22:01] AI Generator generated business core canvas vectors for user.</div>
+                                <div>[04:21:40] System parameters updated. Cache elements refreshed.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- PERSISTENT FLOATING CHATBOT: STARTUP AI -->
+    <div class="chatbot-bubble" id="chatBubble" onclick="toggleChat()">
+        <i class="fa-solid fa-robot"></i>
+    </div>
+
+    <div class="chatbot-container glass-panel" id="chatWindow">
+        <div class="chatbot-header">
+            <div class="chatbot-header-info">
+                <div class="chatbot-avatar"><i class="fa-solid fa-headset"></i></div>
+                <div class="chatbot-title-details">
+                    <h3>**STARTUP AI**</h3>
+                    <span><i class="fa-solid fa-circle" style="font-size:0.5rem; color:var(--accent-green);"></i> Online Advisor</span>
+                </div>
+            </div>
+            <div class="chatbot-header-actions">
+                <button class="chatbot-action-btn" title="Voice Feedback Input Toggle" onclick="toggleSpeechInput()"><i class="fa-solid fa-microphone" id="micBtnIcon"></i></button>
+                <button class="chatbot-action-btn" title="Voice Feedback Output Toggle" onclick="toggleSpeechOutput()"><i class="fa-solid fa-volume-high" id="speakerBtnIcon"></i></button>
+                <button class="chatbot-action-btn" title="Close Panel" onclick="toggleChat(false)"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="chat-bubble chat-bubble-ai">
+                Hello! I am your 24/7 incubator partner **STARTUP AI**. Run onboarding or ask me questions about building models, raising seeds funding, or tax rules.
+            </div>
+        </div>
+
+        <!-- Drag & Drop document upload panel -->
+        <div class="drag-drop-zone" id="chatDropzone" ondragover="event.preventDefault(); this.classList.add('active');" ondragleave="this.classList.remove('active');" ondrop="handleDrop(event)">
+            <div class="drag-drop-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+            <div style="font-size:0.75rem; color:var(--text-secondary);">Drag business plans, pitch decks or CSV sheets here to audit</div>
+        </div>
+
+        <div class="chatbot-suggested-prompts">
+            <span class="suggested-prompt" onclick="sendChatPrompt('Give me 5 unique names for an export startup')">Name Generator</span>
+            <span class="suggested-prompt" onclick="sendChatPrompt('Write a 30 second elevator pitch')">Elevator Pitch</span>
+            <span class="suggested-prompt" onclick="sendChatPrompt('Explain competitive matrices rules')">Explain Competitors</span>
+            <span class="suggested-prompt" onclick="sendChatPrompt('How to compute runway limits')">Calculators Guide</span>
+        </div>
+
+        <div class="chatbot-input-area">
+            <!-- Voice wave indicator -->
+            <div class="voice-indicator" id="voiceIndicator">
+                <div class="voice-wave">
+                    <div class="voice-bar"></div>
+                    <div class="voice-bar"></div>
+                    <div class="voice-bar"></div>
+                </div>
+                <span>Listening for speech input...</span>
+            </div>
+            
+            <div class="chatbot-input-row">
+                <textarea id="chatInput" class="chat-textarea" placeholder="Ask anything about target vectors..." onkeydown="handleChatKey(event)"></textarea>
+                <button class="btn-primary" style="padding:10px 14px;" onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard Search Modal Overlay -->
+    <div id="searchModal" class="search-modal" onclick="closeSearchModalOnBg(event)">
+        <div class="search-modal-box glass-panel">
+            <div class="search-modal-input-row">
+                <i class="fa-solid fa-magnifying-glass" style="color:var(--text-muted); margin-right:16px;"></i>
+                <input type="text" id="searchInput" placeholder="Search tabs, actions or calculator matrices..." oninput="handleSearchQuery()">
+            </div>
+            <div class="search-modal-results" id="searchResults">
+                <div class="search-result-item" onclick="navigateFromSearch('overview')"><i class="fa-solid fa-gauge"></i> Go to Executive Summary</div>
+                <div class="search-result-item" onclick="navigateFromSearch('market')"><i class="fa-solid fa-chart-pie"></i> Go to Market Analysis</div>
+                <div class="search-result-item" onclick="navigateFromSearch('calculators')"><i class="fa-solid fa-calculator"></i> Run Runway Calculator</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
